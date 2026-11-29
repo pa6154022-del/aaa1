@@ -13,6 +13,35 @@ This is the student starter project for the Creative Product Design course. It i
 
 Start by confirming the original version works. **Do not add memory before testing the original behavior.**
 
+## Homework: memory mechanism for Ella
+
+### The problem
+
+In the original app, `POST /api/chat` sent **only the newest prompt** to `run(ellaAgent, prompt)`. The browser showed earlier messages, but Ella never saw them, so she failed this test:
+
+> User: I have a dog named Cookie.
+> User: What is my dog's name? → *Ella doesn't know.*
+
+### Plan (made with AI)
+
+Our idea from the brainstorming notes: **memory = save data, so it can be recalled**, which lets Ella give personalized answers within a conversation. We broke this into the steps from our notes:
+
+| Step | What it means for Ella | Where in the code |
+|------|------------------------|-------------------|
+| 1. **Collect** data from our input | When the page loads, the browser creates a random conversation ID (`crypto.randomUUID()`). It sends this `sessionId` with every message. | `public/app.js` |
+| 2. **Save** it | The server keeps a `Map` of `sessionId → MemorySession`. `MemorySession` is the in-memory history store from the OpenAI Agents SDK. Every user message and every reply from Ella is saved there. | `src/memory.js` (new) |
+| 3. **Recall** it | `/api/chat` calls `run(ellaAgent, prompt, { session })`. The SDK puts the saved earlier turns in front of the new prompt, so the model sees the whole conversation. | `src/index.js` |
+| 4. **Repeat** it | This happens on every message, so the memory grows with the conversation. | – |
+| 5. **Document** in README.md | This section. | `README.md` |
+| 6. **Execute** and test | See *Testing* below. | – |
+
+**Design decisions**
+
+- **Where is the data saved? (local vs. server)** In the server's RAM. The server runs locally on your computer (`npm start`), so nothing is stored in a cloud or a file. Restarting the server clears the memory.
+- **One memory per conversation.** Each conversation ID gets its own history, so different users and tabs never share memory. Requests without a valid `sessionId` are rejected (`400`) rather than falling back to one shared history.
+- **Reloading the page = new conversation.** A new ID is created on reload, so Ella's memory always matches what is visible on screen.
+- **Not now:** our notes also mention a *big database* that remembers across sessions and lets Ella learn from earlier answers. The assignment only asks for session memory, so this is left as a possible future extension.
+
 ## Before you begin
 
 - Install **Git**, **VS Code**, and a current **Node.js LTS** release (Node.js 22 or later is recommended).
