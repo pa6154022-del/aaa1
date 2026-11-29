@@ -42,6 +42,17 @@ Our idea from the brainstorming notes: **memory = save data, so it can be recall
 - **Reloading the page = new conversation.** A new ID is created on reload, so Ella's memory always matches what is visible on screen.
 - **Not now:** our notes also mention a *big database* that remembers across sessions and lets Ella learn from earlier answers. The assignment only asks for session memory, so this is left as a possible future extension.
 
+### Testing and debugging
+
+The server was started with `npm start` and tested with `curl` on `/api/chat`. Each test also works in the browser chat.
+
+| Test | Result |
+|------|--------|
+| Same conversation: "I have a dog named Cookie." → "What is my dog's name?" | ✅ *"Your dog's name is Cookie!"* |
+| Different conversation ID asks "What is my dog's name?" | ✅ *"I don't know yet—you haven't told me your dog's name!"* (no shared memory) |
+| Request without `sessionId` | ✅ `400 Missing or invalid sessionId.` |
+| Normal web chat at http://localhost:3000 | ✅ still works; reloading the page starts a fresh conversation |
+
 ## Before you begin
 
 - Install **Git**, **VS Code**, and a current **Node.js LTS** release (Node.js 22 or later is recommended).
@@ -174,6 +185,7 @@ public/
 src/
   index.js               Express server and /api endpoints
   agent.js               Minimal Agent and Persona Agent instructions
+  memory.js              Session memory (one history per conversation)
   personas/001.json      Ella's profile and behavior guidance
 scripts/
   test-openai.js         API connectivity demo

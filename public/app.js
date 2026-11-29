@@ -27,6 +27,12 @@ const initialMessage = document.querySelector("#initialMessage");
 let persona = null;
 let personaImage = "";
 
+// Session memory: a random ID for this conversation. The server stores Ella's
+// memory under this ID, so different users and tabs never share one history.
+// Reloading the page creates a new ID, so Ella's memory always matches the
+// messages visible on screen.
+const sessionId = crypto.randomUUID();
+
 // Move the conversation window to the newest message.
 function scrollToLatest() {
   conversation.scrollTop = conversation.scrollHeight;
@@ -150,7 +156,8 @@ async function submitPrompt() {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ prompt }),
+      // sessionId tells the server which conversation memory to use.
+      body: JSON.stringify({ prompt, sessionId }),
     });
 
     const data = await response.json();

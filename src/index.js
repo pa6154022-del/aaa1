@@ -22,6 +22,9 @@ import { run } from "@openai/agents";
 // Import both the Persona data and the Agent built from that data.
 import { ellaAgent, persona } from "./agent.js";
 
+// Session memory: one separate conversation history per conversation ID.
+import { getSession, isValidSessionId } from "./memory.js";
+
 // The backend must have access to the API key before it can call OpenAI.
 // Notice that the key stays on the server and is never sent to the browser.
 if (!process.env.OPENAI_API_KEY) {
@@ -66,16 +69,24 @@ app.post("/api/chat", async (req, res) => {
   // Validate that req.body.prompt exists and is a string.
   // Optional chaining (?.) avoids an error if req.body is missing.
   const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
+  const sessionId = req.body?.sessionId;
 
   if (!prompt) {
     return res.status(400).json({ error: "Prompt cannot be empty." });
   }
 
+  // Without a valid conversation ID we would not know whose memory to use.
+  // Rejecting the request prevents falling back to one shared global history.
+  if (!isValidSessionId(sessionId)) {
+    return res.status(400).json({ error: "Missing or invalid sessionId." });
+  }
+
   try {
-    // Run the Persona Agent using this one prompt as input.
-    // At this stage the demo is intentionally stateless: each request is
-    // independent and previous interview turns are not sent automatically.
-    const result = await run(ellaAgent, prompt);
+    // Run the Persona Agent with this conversation's memory.
+    // Because a session is passed, the SDK automatically loads the earlier
+    // turns, sends them to the model together with the new prompt, and then
+    // saves the new prompt and Ella's answer back into the session.
+    const result = await run(ellaAgent, prompt, { session: getSession(sessionId) });
 
     // Send only the final text response back to the browser as JSON.
     return res.json({ response: result.finalOutput });
