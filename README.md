@@ -61,6 +61,22 @@ The server was started with `npm start` and tested with `curl` on `/api/chat`. E
 | Request without `sessionId` | ✅ `400 Missing or invalid sessionId.` |
 | Normal web chat at http://localhost:3000 | ✅ still works; reloading the page starts a fresh conversation |
 
+## Validation: Haohao Lunch Buddy
+
+The following checks were run against the local server with the configured `.env` and through the browser.
+
+| Test | Result |
+|------|--------|
+| Default persona from `GET /api/persona` | ✅ HTTP 200; returned `Haohao Lunch Buddy`, a calm, friendly college student. |
+| Crowd tool for Sector A at 12:15 | ✅ Tool log included `time: '12:15'` and `place: 'Cafeteria Sector A'`. Haohao: “At 12:15, Sector A has a 28-minute wait and 5 free seats.” |
+| Alternative and rest estimate | ✅ Haohao offered Sector C (14-minute wait, 20 free seats) and estimated 47 minutes remaining after the Sector A wait, excluding travel and eating. |
+| Same-session memory | ✅ After sharing the dog name and lunch choice, Haohao answered: “Your dog's name is Cookie, and you chose Cafeteria Sector A.” |
+| Separate-session memory | ✅ A new session returned: “I don't know your dog's name yet—you haven't told me.” |
+| Chat request without `sessionId` | ✅ HTTP 400. |
+| Persona selection | ✅ Setting `PERSONA_ID=001` returned the original `Ella` profile. |
+| Browser examples | ✅ Page title was `Haohao Lunch Buddy`; both example buttons filled the input without sending a message. |
+| `.env` safety | ✅ `.env` is ignored by Git and is not tracked. |
+
 ## Before you begin
 
 - Install **Git**, **VS Code**, and a current **Node.js LTS** release (Node.js 22 or later is recommended).
