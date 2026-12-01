@@ -4,6 +4,14 @@ This is the student starter project for the Creative Product Design course. It i
 
 **Learning goal:** design an AI's behavior by changing its surrounding application, instructions, and context — without retraining the underlying language model.
 
+## Plan: Haohao Lunch Buddy variation
+
+- Add `src/personas/002.json` for the lunch-break persona while leaving `src/personas/001.json` unchanged.
+- Add simulated 15-minute cafeteria forecasts in `data/cafeteria.json` and expose them through `get_crowd_forecast` in `src/tools/crowd.js`.
+- Update `src/agent.js` to select persona 002 by default and provide the crowd tool; preserve conversation handling in `src/index.js` and `src/memory.js`.
+- Update `public/index.html` and `public/app.js` with the Haohao Lunch Buddy name, description, and clickable example questions.
+- Test crowd lookups, persona behavior, web chat, and session memory; document actual results in a README validation table and confirm `.env` remains untracked.
+
 ## Class challenges
 
 1. **Clone and run** this project on your own computer.
