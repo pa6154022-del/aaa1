@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 
 // Agent is the basic Agent class from the OpenAI Agents SDK.
 import { Agent } from "@openai/agents";
+import { getCrowdForecast } from "./tools/crowd.js";
 
 // Select the model from .env, with a fallback value for convenience.
 const model = process.env.OPENAI_MODEL || "gpt-5.6-luna";
@@ -23,11 +24,17 @@ export const minimalAgent = new Agent({
   model,
 });
 
+// Select a Persona with PERSONA_ID; Haohao Lunch Buddy is the default.
+const personaId = process.env.PERSONA_ID || "002";
+if (!/^\d{3}$/.test(personaId)) {
+  throw new Error("PERSONA_ID must be a three-digit Persona ID, such as 001 or 002.");
+}
+
 // Load the Persona as structured data from JSON.
 // new URL(..., import.meta.url) creates a path relative to this JavaScript file,
 // so the code works even if the project is started from a different directory.
 export const persona = JSON.parse(
-  readFileSync(new URL("./personas/001.json", import.meta.url), "utf8")
+  readFileSync(new URL(`./personas/${personaId}.json`, import.meta.url), "utf8")
 );
 
 // Convert the behavior_guidance array into a bullet-list string.
@@ -61,4 +68,5 @@ export const ellaAgent = new Agent({
   name: persona.name,
   model,
   instructions: personaInstructions,
+  tools: [getCrowdForecast],
 });

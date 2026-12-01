@@ -21,6 +21,7 @@ const personaSummary = document.querySelector("#personaSummary");
 const initialAvatar = document.querySelector("#initialAvatar");
 const initialAuthor = document.querySelector("#initialAuthor");
 const initialMessage = document.querySelector("#initialMessage");
+const exampleQuestions = document.querySelectorAll(".example-question");
 
 // These variables hold data that is loaded after the page starts.
 // "let" is used because their values will change later.
@@ -108,7 +109,7 @@ async function loadPersona() {
   personaImage = persona.image;
 
   // Fill the interface with data received from the Persona JSON on the server.
-  document.title = `AI Persona — ${persona.name}`;
+  document.title = "Haohao Lunch Buddy";
   personaName.textContent = persona.name;
   personaMeta.textContent = `${persona.age} years old · ${persona.job}`;
   personaSummary.textContent = `${persona.personality}. Interests: ${persona.interests.join(", ")}.`;
@@ -189,6 +190,15 @@ form.addEventListener("submit", (event) => {
 
 // Resize the textarea whenever its content changes.
 input.addEventListener("input", resizeInput);
+
+// Example questions fill the composer without sending a request.
+exampleQuestions.forEach((button) => {
+  button.addEventListener("click", () => {
+    input.value = button.dataset.prompt;
+    resizeInput();
+    input.focus();
+  });
+});
 
 // Enter sends a message. Shift + Enter keeps the normal newline behavior.
 input.addEventListener("keydown", (event) => {

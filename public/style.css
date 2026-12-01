@@ -172,6 +172,39 @@ h1 {
   scroll-behavior: smooth;
 }
 
+.example-questions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid #eef0f3;
+  background: #fbfcfd;
+}
+
+.example-questions-label {
+  margin-right: 4px;
+  color: #77808c;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.example-question {
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d9dee5;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #394553;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.example-question:hover:not(:disabled) {
+  background: #f0f3f6;
+}
+
 .message-row {
   display: flex;
   align-items: flex-start;
@@ -360,6 +393,14 @@ textarea:disabled {
   }
 
   button {
+    width: 100%;
+  }
+
+  .example-questions {
+    align-items: stretch;
+  }
+
+  .example-questions-label {
     width: 100%;
   }
 }

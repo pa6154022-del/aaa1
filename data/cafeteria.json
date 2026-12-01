@@ -1,0 +1,85 @@
+{
+  "slots": [
+    {
+      "time": "11:30",
+      "places": [
+        { "place": "Cafeteria Sector A", "crowdLevel": 2, "estimatedWaitMinutes": 5, "freeSeats": 42 },
+        { "place": "Cafeteria Sector B", "crowdLevel": 2, "estimatedWaitMinutes": 6, "freeSeats": 36 },
+        { "place": "Cafeteria Sector C", "crowdLevel": 1, "estimatedWaitMinutes": 3, "freeSeats": 55 },
+        { "place": "Subway", "crowdLevel": 2, "estimatedWaitMinutes": 4, "freeSeats": 24 }
+      ]
+    },
+    {
+      "time": "11:45",
+      "places": [
+        { "place": "Cafeteria Sector A", "crowdLevel": 3, "estimatedWaitMinutes": 9, "freeSeats": 31 },
+        { "place": "Cafeteria Sector B", "crowdLevel": 3, "estimatedWaitMinutes": 8, "freeSeats": 28 },
+        { "place": "Cafeteria Sector C", "crowdLevel": 2, "estimatedWaitMinutes": 5, "freeSeats": 48 },
+        { "place": "Subway", "crowdLevel": 3, "estimatedWaitMinutes": 7, "freeSeats": 19 }
+      ]
+    },
+    {
+      "time": "12:00",
+      "places": [
+        { "place": "Cafeteria Sector A", "crowdLevel": 5, "estimatedWaitMinutes": 22, "freeSeats": 8 },
+        { "place": "Cafeteria Sector B", "crowdLevel": 5, "estimatedWaitMinutes": 25, "freeSeats": 6 },
+        { "place": "Cafeteria Sector C", "crowdLevel": 3, "estimatedWaitMinutes": 9, "freeSeats": 35 },
+        { "place": "Subway", "crowdLevel": 4, "estimatedWaitMinutes": 14, "freeSeats": 8 }
+      ]
+    },
+    {
+      "time": "12:15",
+      "places": [
+        { "place": "Cafeteria Sector A", "crowdLevel": 5, "estimatedWaitMinutes": 28, "freeSeats": 5 },
+        { "place": "Cafeteria Sector B", "crowdLevel": 5, "estimatedWaitMinutes": 30, "freeSeats": 4 },
+        { "place": "Cafeteria Sector C", "crowdLevel": 4, "estimatedWaitMinutes": 14, "freeSeats": 20 },
+        { "place": "Subway", "crowdLevel": 5, "estimatedWaitMinutes": 20, "freeSeats": 3 }
+      ]
+    },
+    {
+      "time": "12:30",
+      "places": [
+        { "place": "Cafeteria Sector A", "crowdLevel": 5, "estimatedWaitMinutes": 24, "freeSeats": 7 },
+        { "place": "Cafeteria Sector B", "crowdLevel": 4, "estimatedWaitMinutes": 20, "freeSeats": 9 },
+        { "place": "Cafeteria Sector C", "crowdLevel": 3, "estimatedWaitMinutes": 11, "freeSeats": 31 },
+        { "place": "Subway", "crowdLevel": 4, "estimatedWaitMinutes": 16, "freeSeats": 6 }
+      ]
+    },
+    {
+      "time": "12:45",
+      "places": [
+        { "place": "Cafeteria Sector A", "crowdLevel": 4, "estimatedWaitMinutes": 16, "freeSeats": 14 },
+        { "place": "Cafeteria Sector B", "crowdLevel": 4, "estimatedWaitMinutes": 17, "freeSeats": 12 },
+        { "place": "Cafeteria Sector C", "crowdLevel": 2, "estimatedWaitMinutes": 7, "freeSeats": 44 },
+        { "place": "Subway", "crowdLevel": 3, "estimatedWaitMinutes": 10, "freeSeats": 14 }
+      ]
+    },
+    {
+      "time": "13:00",
+      "places": [
+        { "place": "Cafeteria Sector A", "crowdLevel": 3, "estimatedWaitMinutes": 10, "freeSeats": 25 },
+        { "place": "Cafeteria Sector B", "crowdLevel": 3, "estimatedWaitMinutes": 11, "freeSeats": 22 },
+        { "place": "Cafeteria Sector C", "crowdLevel": 2, "estimatedWaitMinutes": 5, "freeSeats": 50 },
+        { "place": "Subway", "crowdLevel": 2, "estimatedWaitMinutes": 6, "freeSeats": 23 }
+      ]
+    },
+    {
+      "time": "13:15",
+      "places": [
+        { "place": "Cafeteria Sector A", "crowdLevel": 2, "estimatedWaitMinutes": 7, "freeSeats": 34 },
+        { "place": "Cafeteria Sector B", "crowdLevel": 2, "estimatedWaitMinutes": 8, "freeSeats": 30 },
+        { "place": "Cafeteria Sector C", "crowdLevel": 1, "estimatedWaitMinutes": 4, "freeSeats": 58 },
+        { "place": "Subway", "crowdLevel": 2, "estimatedWaitMinutes": 5, "freeSeats": 28 }
+      ]
+    },
+    {
+      "time": "13:30",
+      "places": [
+        { "place": "Cafeteria Sector A", "crowdLevel": 2, "estimatedWaitMinutes": 5, "freeSeats": 38 },
+        { "place": "Cafeteria Sector B", "crowdLevel": 2, "estimatedWaitMinutes": 6, "freeSeats": 35 },
+        { "place": "Cafeteria Sector C", "crowdLevel": 1, "estimatedWaitMinutes": 3, "freeSeats": 62 },
+        { "place": "Subway", "crowdLevel": 1, "estimatedWaitMinutes": 3, "freeSeats": 30 }
+      ]
+    }
+  ]
+}

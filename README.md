@@ -99,9 +99,11 @@ Make a copy of **.env.example** in the project root and name the copy **.env**. 
 ~~~dotenv
 OPENAI_API_KEY=your_actual_openai_api_key
 OPENAI_MODEL=gpt-5.6-luna
+PERSONA_ID=002
 ~~~
 
 Use a model available to your API project if the configured model is not accessible. Never put your real API key in source files, screenshots, or GitHub commits. **.env is excluded by .gitignore**.
+`PERSONA_ID` is optional and defaults to `002` (Haohao Lunch Buddy); set it to `001` to use the original Ella profile.
 
 **Use npm install rather than npm ci for this starter repository.** The currently committed package-lock.json may be synchronized with package.json by npm install; keep the lockfile rather than deleting it.
 
@@ -190,11 +192,15 @@ public/
   style.css              Visual design
   app.js                 Front-end chat interaction
   assets/                Persona images
+data/
+  cafeteria.json         Simulated 15-minute lunch crowd forecasts
 src/
   index.js               Express server and /api endpoints
-  agent.js               Minimal Agent and Persona Agent instructions
+  agent.js               Minimal Agent and selectable Persona Agent
   memory.js              Session memory (one history per conversation)
   personas/001.json      Ella's profile and behavior guidance
+  personas/002.json      Haohao Lunch Buddy profile and behavior guidance
+  tools/crowd.js         Crowd forecast function tool
 scripts/
   test-openai.js         API connectivity demo
   prompt-openai.js       Direct Responses API demo
